@@ -57,7 +57,7 @@ module Distincter2
     def can_analyze(entry)
       return false unless @config.version == 'v1'
 
-      @config.exclude_paths.none?(entry)
+      @config.exclude_paths.none? { |excluded| excluded.casecmp?(entry) }
     end
 
     # Analyze a markdown file for duplicate lines
