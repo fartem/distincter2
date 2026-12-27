@@ -31,6 +31,15 @@ class D2CheckerTest < Minitest::Test
     assert duplicates.empty?
   end
 
+  def test_excluded_filenames_ignore_case_but_match_the_whole_name
+    config = ::Distincter2::D2Config.new(['INVALID_List.MD'])
+    checker = ::Distincter2::D2Checker.new(config, mute: true)
+
+    assert_empty checker.analyze_dir("#{Dir.pwd}/test_assets/config")
+    refute checker.can_analyze('Invalid_List.md')
+    assert checker.can_analyze('another_invalid_list.md')
+  end
+
   def test_checker_with_inner_dirs
     path = "#{Dir.pwd}/test_assets/dirs"
     checker = ::Distincter2::D2Checker.new(::Distincter2::D2EmptyConfig.new)

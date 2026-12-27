@@ -23,7 +23,7 @@ $ distincter2 ./path_to_directory_with_markdown_files
 
 ### Config
 
-Add `.d2_config.d2c` to root of your project and add excluded files line by line. Below you can find examples.
+Add `.d2_config.d2c` to root of your project and add excluded files line by line. Exclusions match the entire file name, ignoring case. For example, `README.md` also excludes `Readme.md`.
 
 #### v1
 
